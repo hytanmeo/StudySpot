@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudySpot - Welcome</title>
+    
+    <!-- Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons: Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <style>
+        /* --- 1. Variables (Modern Dark Neumorphism Palette) --- */
+        :root {
+            --bg-main: #292D3E;       
+            --bg-element: #292D3E;    
+            
+            /* Text Colors */
+            --text-main: #FFFFFF;
+            --text-muted: #959DAD;
+            
+            /* Accents */
+            --accent-cyan: #4CC9F0;   
+            --accent-warm: #FFBD00;   
+            --accent-pink: #FF4081; 
+            --danger: #FF5E57;
+            --success: #00E676;
+
+            /* Neumorphism Shadows */
+            --neu-flat: 6px 6px 12px #1f222f, -6px -6px 12px #33384d;
+            --neu-pressed: inset 6px 6px 12px #1f222f, inset -6px -6px 12px #33384d;
+            --neu-icon: 3px 3px 6px #1f222f, -3px -3px 6px #33384d;
+            
+            /* Glassmorphism */
+            --glass-bg: rgba(41, 45, 62, 0.85);
+            --glass-border: rgba(255, 255, 255, 0.05);
+            --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; -webkit-tap-highlight-color: transparent; }
+        
+        body { 
+            background-color: #12141D; 
+            display: flex; justify-content: center; align-items: center; min-height: 100vh; 
+        }
+
+        /* --- 2. iPhone Frame --- */
+        #app-frame {
+            width: 393px; height: 852px; 
+            background-color: var(--bg-main);
+            position: relative; overflow: hidden; border-radius: 55px;
+            box-shadow: 0 0 0 12px #1a1c25, 0 30px 80px rgba(0,0,0,0.6);
+        }
+        .dynamic-island {
+            position: absolute; top: 11px; left: 50%; transform: translateX(-50%);
+            width: 126px; height: 37px; background-color: #000; border-radius: 20px;
+            z-index: 1000; pointer-events: none;
+        }
+
+        /* --- 3. Utilities --- */
+        .screen {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background-color: var(--bg-main); display: none; flex-direction: column;
+            overflow: hidden; color: var(--text-main);
+        }
+        .screen.active { display: flex; animation: fadeIn 0.4s ease-out; }
+        
+        .scroll-view {
+            flex: 1; overflow-y: auto; width: 100%; padding-bottom: 100px; /* Space for Bottom Nav */
+            scrollbar-width: none;
+        }
+        .scroll-view::-webkit-scrollbar { display: none; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: scale(1); } }
+
+        .col { display: flex; flex-direction: column; }
+        .row { display: flex; flex-direction: row; }
+        .center { align-items: center; justify-content: center; }
+        .spacer { flex: 1; }
+        .text-center { text-align: center; }
+        
+        /* --- 4. Components --- */
+        
+        /* Buttons */
+        .btn {
+            display: flex; align-items: center; justify-content: center;
+            padding: 16px 24px; border-radius: 20px;
+            font-weight: 600; font-size: 15px; letter-spacing: 0.5px;
+            cursor: pointer; border: none; transition: all 0.2s ease;
+            color: var(--text-muted); background: var(--bg-element);
+            box-shadow: var(--neu-flat);
+        }
+        .btn:active { box-shadow: var(--neu-pressed); transform: scale(0.98); }
+        
+        .btn-primary {
+            color: #000; background: var(--accent-cyan);
+            box-shadow: 0 4px 15px rgba(76, 201, 240, 0.4);
+        }
+        
+        .btn-icon {
+            width: 44px; height: 44px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            color: var(--text-main); background: var(--bg-element);
+            box-shadow: var(--neu-flat); transition: 0.2s; cursor: pointer;
+        }
+        .btn-icon:active { box-shadow: var(--neu-pressed); color: var(--accent-cyan); }
+        
+        .btn-icon.liked {
+            color: var(--danger);
+            box-shadow: var(--neu-pressed);
+            text-shadow: 0 0 10px var(--danger);
+        }
+
+        /* Social Buttons */
+        .social-row {
+            display: flex; gap: 20px; justify-content: center; margin-bottom: 10px;
+        }
+        .btn-social {
+            width: 52px; height: 52px; border-radius: 50%;
+            background: var(--bg-element);
+            box-shadow: var(--neu-flat);
+            border: none; display: flex; align-items: center; justify-content: center;
+            font-size: 24px; transition: 0.2s; cursor: pointer;
+        }
+        .btn-social:active {
+            box-shadow: var(--neu-pressed);
+            transform: scale(0.95);
+        }
+        .divider-text {
+            font-size: 12px; color: var(--text-muted); margin: 24px 0 20px 0;
+            display: flex; align-items: center; width: 100%;
+        }
+        .divider-text::before, .divider-text::after {
+            content: ''; flex: 1; height: 1px; background: var(--text-muted); opacity: 0.2;
+        }
+        .divider-text::before { margin-right: 10px; }
+        .divider-text::after { margin-left: 10px; }
+
+        /* Chips */
+        .chip {
+            padding: 10px 20px; border-radius: 30px; font-size: 13px; font-weight: 500;
+            background-color: var(--bg-element); color: var(--text-muted);
+            cursor: pointer; white-space: nowrap; transition: 0.2s;
+            border: 1px solid transparent; box-shadow: var(--neu-flat);
+            flex-grow: 1; text-align: center; min-width: 45%;
+        }
+        .chip.active {
+            color: var(--accent-cyan); box-shadow: var(--neu-pressed);
+            border: 1px solid rgba(76, 201, 240, 0.1);
+        }
+        .chip-sm { padding: 8px 16px; min-width: auto; flex-grow: 0; }
+
+        /* Form Elements */
+        .search-box {
+            flex: 1; background: var(--bg-element); padding: 12px 20px; border-radius: 20px;
+            display: flex; align-items: center; gap: 10px; color: var(--text-muted);
+            box-shadow: var(--neu-pressed); margin-bottom: 16px;
+        }
+        .search-input { 
+            border: none; background: transparent; outline: none; 
+            font-size: 15px; width: 100%; color: var(--text-main); 
+        }
+
+        .neu-select-wrapper { position: relative; width: 100%; }
+        .neu-select {
+            width: 100%; padding: 14px 16px; border-radius: 16px;
+            background: var(--bg-element); color: var(--text-main);
+            border: none; box-shadow: var(--neu-pressed);
+            appearance: none; font-size: 14px; outline: none;
+        }
+        .select-arrow {
+            position: absolute; right: 16px; top: 50%; transform: translateY(-50%);
+            color: var(--text-muted); pointer-events: none;
+        }
+
+        /* --- 5. Screen Styles --- */
+        
+        .auth-container, .onboarding-container { padding: 32px; height: 100%; padding-top: 100px; }
+        .link-text { color: var(--accent-cyan); cursor: pointer; font-weight: 600; margin-left: 5px; }
+        
+        .logo-container {
+            width: 100px; height: 100px; border-radius: 30px;
+            background: var(--bg-element); display: flex; align-items: center; justify-content: center;
+            box-shadow: var(--neu-flat); margin-bottom: 24px; position: relative;
+        }
+        .logo-container::after {
+            content: ''; position: absolute; inset: 0; border-radius: 30px;
+            padding: 2px; background: linear-gradient(135deg, var(--accent-cyan), transparent);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor; mask-composite: exclude;
+        }
+        .chip-grid { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; width: 100%; }
+        .rec-link { 
+            margin-top: 20px; color: var(--text-muted); font-size: 14px; 
+            text-decoration: none; cursor: pointer; transition: 0.2s; border-bottom: 1px solid transparent;
+        }
+        .rec-link:hover { color: var(--accent-cyan); border-bottom-color: var(--accent-cyan); }
+
+        .home-header {
+            background-color: var(--bg-main); width: 100%; display: flex; flex-direction: column;
+            position: sticky; top: 0; z-index: 50; padding-bottom: 10px;
+            mask-image: linear-gradient(to bottom, black 90%, transparent 100%);
+        }
+        .safe-area { height: 44px; width: 100%; flex-shrink: 0; }
+        .search-row { margin-top: 10px; padding: 0 24px; display: flex; align-items: center; gap: 16px; }
+        .filter-container {
+            margin-top: 24px; width: 100%; overflow-x: auto;
+            padding-left: 24px; padding-right: 24px; scrollbar-width: none; padding-bottom: 16px;
+        }
+        .filter-track { display: flex; gap: 16px; width: max-content; }
+
+        .cafe-list { padding: 0 24px; display: flex; flex-direction: column; gap: 20px; padding-bottom: 20px; }
+        .cafe-card {
+            display: flex; flex-direction: row; background: var(--bg-element); padding: 16px;
+            border-radius: 24px; gap: 16px; box-shadow: var(--neu-flat);
+            cursor: pointer; transition: transform 0.1s; border: 1px solid rgba(255,255,255,0.02);
+        }
+        .cafe-card:active { transform: scale(0.98); box-shadow: var(--neu-pressed); }
+        .card-thumb { width: 80px; height: 80px; border-radius: 16px; object-fit: cover; flex-shrink: 0; box-shadow: 2px 2px 5px rgba(0,0,0,0.2); }
+        .card-right { flex: 1; display: flex; flex-direction: column; gap: 6px; min-width: 0; justify-content: center; }
+        .stats-row { display: flex; flex-direction: row; align-items: center; gap: 10px; }
+        .crowd-bar-container { width: 60px; height: 8px; background: var(--bg-element); border-radius: 10px; overflow: hidden; box-shadow: var(--neu-pressed); }
+        .crowd-bar-fill { height: 100%; border-radius: 10px; box-shadow: 0 0 8px currentColor; }
+        .info-pill { font-size: 11px; padding: 2px 8px; border-radius: 8px; background: rgba(255,255,255,0.05); color: var(--text-muted); }
+
+        .hero-img { width: 100%; height: 280px; object-fit: cover; mask-image: linear-gradient(to bottom, black 80%, transparent 100%); }
+        .detail-content { padding: 24px; position: relative; min-height: 500px; padding-bottom: 160px; }
+        
+        .info-block {
+            margin-top: 16px; padding: 16px; border-radius: 16px; 
+            background: var(--bg-element); box-shadow: var(--neu-pressed);
+            display: flex; flex-direction: column; gap: 12px;
+        }
+        .info-row { display: flex; align-items: center; gap: 12px; font-size: 14px; color: var(--text-muted); }
+        .info-icon { color: var(--accent-cyan); font-size: 18px; width: 24px; text-align: center; }
+
+        .metrics-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 24px 0; }
+        .metric-box {
+            background: var(--bg-element); padding: 20px; border-radius: 24px;
+            display: flex; flex-direction: column; align-items: center; gap: 10px;
+            box-shadow: var(--neu-flat); text-align: center; transition: 0.2s;
+        }
+        .metric-label { font-size: 12px; color: var(--text-muted); }
+        .metric-val { font-size: 15px; font-weight: 600; color: var(--text-main); }
+
+        .popular-times-section {
+            margin-top: 24px; padding: 24px 20px; border-radius: 24px;
+            background: var(--bg-element); box-shadow: var(--neu-pressed);
+        }
+        .chart-header h3 { font-size: 16px; font-weight: 600; margin-bottom: 4px; color: var(--text-main); }
+        .chart-header p { font-size: 12px; color: var(--text-muted); }
+        .chart-wrapper { display: flex; justify-content: space-between; align-items: flex-end; height: 120px; margin-top: 20px; padding-bottom: 10px; gap: 6px; }
+        .bar-group { display: flex; flex-direction: column; align-items: center; flex: 1; height: 100%; justify-content: flex-end; gap: 8px; }
+        .bar { width: 100%; border-radius: 4px; transition: height 0.6s ease; min-height: 4px; }
+        .bar.average { background: var(--accent-cyan); opacity: 0.4; }
+        .bar.live { background: var(--accent-pink); opacity: 1; box-shadow: 0 0 10px var(--accent-pink); position: relative; }
+        .bar.live::after { content: 'LIVE'; position: absolute; top: -18px; left: 50%; transform: translateX(-50%); font-size: 8px; color: var(--accent-pink); font-weight: 700; }
+        .bar-time { font-size: 9px; color: var(--text-muted); font-weight: 500; }
+
+        .checkin-list { display: flex; flex-direction: column; gap: 20px; }
+        .checkin-item { display: flex; gap: 14px; align-items: flex-start; padding: 16px; border-radius: 20px; box-shadow: var(--neu-pressed); }
+        .avatar-small { width: 36px; height: 36px; border-radius: 50%; background: var(--bg-main); box-shadow: var(--neu-flat); display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+        .comment-text { font-size: 14px; color: var(--text-main); line-height: 1.5; }
+
+        .activity-feed { display: flex; flex-direction: column; gap: 16px; }
+        .activity-card { background: var(--bg-element); padding: 16px; border-radius: 20px; box-shadow: var(--neu-flat); display: flex; gap: 16px; }
+        .activity-icon { width: 40px; height: 40px; border-radius: 50%; background: var(--bg-main); color: var(--accent-warm); display: flex; align-items: center; justify-content: center; box-shadow: var(--neu-pressed); flex-shrink: 0; }
+        
+        .profile-header { display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: 80px; margin-bottom: 32px; }
+        .avatar-large { width: 100px; height: 100px; border-radius: 50%; background: var(--bg-element); box-shadow: var(--neu-flat); display: flex; align-items: center; justify-content: center; font-size: 40px; color: var(--text-muted); border: 4px solid var(--bg-main); }
+        .xp-badge { background: var(--bg-element); padding: 6px 16px; border-radius: 20px; font-size: 12px; color: var(--accent-warm); font-weight: 700; box-shadow: var(--neu-pressed); }
+        .section-title { font-size: 16px; font-weight: 600; margin-bottom: 16px; color: var(--text-muted); }
+
+        .detail-actions-bar {
+            position: absolute; bottom: 24px; left: 24px; right: 24px;
+            background: var(--glass-bg); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border); padding: 12px; display: flex; gap: 12px; 
+            z-index: 100; border-radius: 24px; box-shadow: var(--glass-shadow);
+        }
+        .bottom-nav {
+            position: absolute; bottom: 0; left: 0; width: 100%;
+            height: 85px; background: var(--bg-main);
+            display: none; justify-content: space-around; align-items: center;
+            padding-bottom: 20px; border-radius: 30px 30px 55px 55px;
+            box-shadow: 0 -10px 30px rgba(0,0,0,0.3);
+            z-index: 900;
+        }
+        .nav-item { display: flex; flex-direction: column; align-items: center; gap: 4px; color: var(--text-muted); font-size: 10px; font-weight: 500; padding: 10px; cursor: pointer; transition: 0.2s; flex: 1; }
+        .nav-item i { font-size: 24px; transition: 0.2s; }
+        .nav-item.active { color: var(--accent-cyan); }
+        .nav-item.active i { filter: drop-shadow(0 0 8px var(--accent-cyan)); transform: translateY(-2px); }
+
+        .btn-bar { height: 48px; border-radius: 16px; font-size: 13px; background: rgba(255,255,255,0.05); color: var(--text-main); box-shadow: none; border: 1px solid rgba(255,255,255,0.05); }
+        .btn-bar-primary { background: var(--accent-cyan); color: #000; box-shadow: 0 0 15px rgba(76, 201, 240, 0.4); font-weight: 700; border: none; }
+
+        .rec-bg { padding: 24px; height: 100%; justify-content: center; background: radial-gradient(circle at top right, #2d3447, #292D3E); }
+
+        .modal-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); display: none; align-items: center; justify-content: center; z-index: 200; backdrop-filter: blur(8px); }
+        .modal-card { background: var(--bg-element); width: 90%; border-radius: 30px; padding: 24px; gap: 24px; display: flex; flex-direction: column; box-shadow: 0 20px 40px rgba(0,0,0,0.5); border: 1px solid var(--glass-border); animation: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+        
+        .slider-track { width: 100%; height: 8px; background: var(--bg-main); border-radius: 10px; box-shadow: var(--neu-pressed); position: relative; margin: 16px 0; display: flex; align-items: center; padding: 0 2px; }
+        .slider-input { -webkit-appearance: none; appearance: none; width: 100%; height: 100%; background: transparent; outline: none; z-index: 2; }
+        .slider-input::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; border-radius: 50%; background: var(--accent-cyan); box-shadow: 0 0 10px var(--accent-cyan); cursor: pointer; margin-top: -8px; }
+        .slider-input::-webkit-slider-runnable-track { height: 8px; background: transparent; }
+
+        .neu-select-wrapper { position: relative; width: 100%; }
+        .neu-select { width: 100%; padding: 14px 16px; border-radius: 16px; background: var(--bg-element); color: var(--text-main); border: none; box-shadow: var(--neu-pressed); appearance: none; font-size: 14px; outline: none; }
+        .select-arrow { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); color: var(--text-muted); pointer-events: none; }
+
+    </style>
+</head>
+<body>
+
+    <div id="app-frame">
+        <div class="dynamic-island"></div>
+
+        <!-- SCREEN: LOGIN -->
+        <div id="screen-login" class="screen active">
+            <div class="col center auth-container">
+                <div class="logo-container" style="margin-bottom: 40px;">
+                    <i class="ph-fill ph-coffee" style="font-size: 48px; color: var(--accent-cyan);"></i>
+                </div>
+                <!-- CHANGED TITLE HERE -->
+                <h1 style="font-size: 28px; font-weight: 700; margin-bottom: 30px;">Welcome</h1>
+                <div style="width: 100%;">
+                    <div class="search-box"><i class="ph ph-envelope-simple"></i><input type="email" class="search-input" placeholder="Email"></div>
+                    <div class="search-box"><i class="ph ph-lock-key"></i><input type="password" class="search-input" placeholder="Password"></div>
+                    <button class="btn btn-primary" style="width: 100%; margin-top: 16px;" onclick="navTo('screen-onboarding')">Login</button>
+                </div>
+                
+                <!-- Social Login Section -->
+                <div class="divider-text">or continue with</div>
+                <div class="social-row">
+                    <button class="btn-social"><i class="ph-fill ph-google-logo" style="color: #DB4437;"></i></button>
+                    <button class="btn-social"><i class="ph-fill ph-facebook-logo" style="color: #4267B2;"></i></button>
+                    <button class="btn-social"><i class="ph-fill ph-apple-logo" style="color: #FFFFFF;"></i></button>
+                </div>
+
+                <div class="spacer"></div>
+                <p style="font-size: 14px; color: var(--text-muted);">Don't have an account? <span class="link-text" onclick="navTo('screen-signup')">Sign Up</span></p>
+                <div class="spacer"></div>
+            </div>
+        </div>
+
+        <!-- SCREEN: SIGNUP -->
+        <div id="screen-signup" class="screen">
+            <div class="col center auth-container">
+                <h1 style="font-size: 28px; font-weight: 700; margin-bottom: 30px;">Create Account</h1>
+                <div style="width: 100%;">
+                    <div class="search-box"><i class="ph ph-user"></i><input type="text" class="search-input" placeholder="Full Name"></div>
+                    <div class="search-box"><i class="ph ph-envelope-simple"></i><input type="email" class="search-input" placeholder="Email"></div>
+                    <div class="search-box"><i class="ph ph-lock-key"></i><input type="password" class="search-input" placeholder="Password"></div>
+                    <div class="search-box"><i class="ph ph-lock-key"></i><input type="password" class="search-input" placeholder="Confirm Password"></div>
+                    <button class="btn btn-primary" style="width: 100%; margin-top: 16px;" onclick="navTo('screen-onboarding')">Create Account</button>
+                </div>
+                <div class="spacer"></div>
+                <p style="font-size: 14px; color: var(--text-muted);">Already have an account? <span class="link-text" onclick="navTo('screen-login')">Login</span></p>
+                <div class="spacer"></div>
+            </div>
+        </div>
+
+        <!-- SCREEN: ONBOARDING -->
+        <div id="screen-onboarding" class="screen">
+            <div class="col center onboarding-container">
+                <div class="spacer"></div>
+                <div class="col center" style="gap: 20px;">
+                    <div class="logo-container"><i class="ph-fill ph-coffee" style="font-size: 48px; color: var(--accent-cyan);"></i></div>
+                    <div class="col center" style="gap: 8px;">
+                        <h1 style="font-size: 32px; font-weight: 700;">StudySpot</h1>
+                        <p style="font-size: 16px;">Find your perfect flow state</p>
+                    </div>
+                </div>
+                <div class="row center" style="gap: 40px; margin: 50px 0; color: var(--text-muted); font-size: 28px;">
+                    <i class="ph ph-users"></i><i class="ph ph-wifi-high" style="color: var(--accent-cyan);"></i><i class="ph ph-currency-dollar"></i>
+                </div>
+                <div class="col" style="gap: 20px; width: 100%;">
+                    <h2 style="font-size: 18px; font-weight: 600; padding-left: 8px;">What matters most?</h2>
+                    <div class="chip-grid">
+                        <div class="chip active" onclick="toggleChip(this)">Quiet Space</div>
+                        <div class="chip" onclick="toggleChip(this)">Strong WiFi</div>
+                        <div class="chip" onclick="toggleChip(this)">Many Outlets</div>
+                        <div class="chip" onclick="toggleChip(this)">Good Drinks</div>
+                    </div>
+                </div>
+                <div class="spacer"></div>
+                <div class="col center" style="width: 100%; margin-bottom: 32px;">
+                    <button class="btn btn-primary" style="width: 100%;" onclick="navTo('screen-home')">Start Exploring</button>
+                    <span class="rec-link" onclick="navTo('screen-rec')">View Recommended Cafe Places</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- SCREEN: HOME -->
+        <div id="screen-home" class="screen">
+            <div class="home-header">
+                <div class="safe-area"></div>
+                <div class="search-row">
+                    <div class="btn-icon" onclick="navTo('screen-onboarding')"><i class="ph-bold ph-caret-left" style="font-size: 20px;"></i></div>
+                    <div class="search-box">
+                        <i class="ph ph-magnifying-glass" style="font-size: 20px;"></i>
+                        <input type="text" class="search-input" placeholder="Search cafes..." oninput="handleSearch(this.value)">
+                    </div>
+                </div>
+                <!-- FIXED FILTERS: Removed Saved -->
+                <div class="filter-container">
+                    <div class="filter-track">
+                        <div class="chip chip-sm active" onclick="filterList('All', this)">All</div>
+                        <div class="chip chip-sm" onclick="filterList('Fast WiFi', this)">Fast WiFi</div>
+                        <div class="chip chip-sm" onclick="filterList('Good Drinks', this)">Good Drinks</div>
+                        <div class="chip chip-sm" onclick="filterList('Good Service', this)">Good Service</div>
+                        <div class="chip chip-sm" onclick="filterList('Cheap', this)">Cheap ($)</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col" style="padding: 0 24px; margin-top: 8px;">
+                <div class="row" style="justify-content: space-between; align-items: center; margin-bottom: 16px;">
+                    <span id="spots-count" style="font-size: 14px; font-weight: 500; color: var(--text-muted);">Loading...</span>
+                    <div class="row center" style="gap: 12px;"><i class="ph-fill ph-squares-four" style="color: var(--accent-cyan);"></i><i class="ph ph-map-trifold" style="color: var(--text-muted);"></i></div>
+                </div>
+            </div>
+
+            <div class="scroll-view">
+                <div class="cafe-list" id="cafe-list-container"></div>
+            </div>
+        </div>
+
+        <!-- SCREEN: SAVED -->
+        <div id="screen-saved" class="screen">
+            <div class="col" style="padding: 60px 24px 16px 24px;">
+                <h1 style="font-size: 28px; font-weight: 700;">Saved Cafés</h1>
+            </div>
+            <div class="scroll-view">
+                <div class="cafe-list" id="saved-list-container"></div>
+            </div>
+        </div>
+
+        <!-- SCREEN: ACTIVITY -->
+        <div id="screen-activity" class="screen">
+            <div class="col" style="padding: 60px 24px 16px 24px;">
+                <h1 style="font-size: 28px; font-weight: 700;">Activity</h1>
+            </div>
+            <div class="scroll-view">
+                <div class="cafe-list">
+                    <div class="activity-feed">
+                        <div class="activity-card">
+                            <div class="activity-icon"><i class="ph-fill ph-check-circle"></i></div>
+                            <div class="col">
+                                <span style="font-size: 14px; color: var(--text-main);"><b>You</b> checked in at <b>Night Owl</b></span>
+                                <span style="font-size: 12px; color: var(--text-muted);">2 hours ago • +50 XP</span>
+                            </div>
+                        </div>
+                        <div class="activity-card">
+                            <div class="activity-icon" style="color: var(--accent-cyan);"><i class="ph-fill ph-heart"></i></div>
+                            <div class="col">
+                                <span style="font-size: 14px; color: var(--text-main);"><b>Sarah</b> liked <b>The Library</b></span>
+                                <span style="font-size: 12px; color: var(--text-muted);">5 hours ago</span>
+                            </div>
+                        </div>
+                        <div class="activity-card">
+                            <div class="activity-icon" style="color: var(--success);"><i class="ph-fill ph-star"></i></div>
+                            <div class="col">
+                                <span style="font-size: 14px; color: var(--text-main);"><b>Bean & Leaf</b> reached Top Rated status</span>
+                                <span style="font-size: 12px; color: var(--text-muted);">Yesterday</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SCREEN: PROFILE -->
+        <div id="screen-profile" class="screen">
+            <div class="scroll-view">
+                <div class="profile-header">
+                    <div class="avatar-large"><i class="ph-fill ph-user"></i></div>
+                    <h2 style="font-size: 24px; margin: 0;">John Doe</h2>
+                    <span style="color: var(--text-muted); font-size: 14px;">john.doe@example.com</span>
+                    <div class="xp-badge">✨ 1,250 XP</div>
+                    <button class="btn" style="margin-top: 12px;">Edit Profile</button>
+                </div>
+
+                <div style="padding: 0 24px;">
+                    <div class="section-title">My Stats</div>
+                    <div class="metrics-grid" style="margin: 0 0 24px 0;">
+                        <div class="metric-box">
+                            <span class="metric-val" style="font-size: 24px; color: var(--accent-cyan);">12</span>
+                            <span class="metric-label">Check-ins</span>
+                        </div>
+                        <div class="metric-box">
+                            <span class="metric-val" style="font-size: 24px; color: var(--danger);">5</span>
+                            <span class="metric-label">Saved</span>
+                        </div>
+                    </div>
+
+                    <div class="section-title">Settings</div>
+                    <div class="col" style="gap: 16px;">
+                        <button class="btn" style="justify-content: space-between;" onclick="navTo('screen-login')">
+                            <span>Logout</span>
+                            <i class="ph-bold ph-sign-out"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SCREEN: DETAIL -->
+        <div id="screen-detail" class="screen">
+            <div class="scroll-view">
+                <div style="position: relative;">
+                    <img id="detail-img" src="" class="hero-img">
+                    <div class="btn-icon" style="position: absolute; top: 50px; left: 24px; background: rgba(41, 45, 62, 0.6); backdrop-filter: blur(5px); color: white;" onclick="navTo('screen-home')">
+                        <i class="ph-bold ph-arrow-left" style="font-size: 20px;"></i>
+                    </div>
+                </div>
+
+                <div class="detail-content">
+                    <div class="row" style="justify-content: space-between; align-items: flex-start;">
+                        <div class="col">
+                            <h1 id="detail-title" style="font-size: 28px; font-weight: 700;">Title</h1>
+                            <p style="color: var(--accent-cyan); font-size: 13px; font-weight: 600; margin-top: 4px; text-shadow: 0 0 10px rgba(76, 201, 240, 0.3);">Open Now • Closes 10 PM</p>
+                        </div>
+                        <div class="btn-icon" id="like-btn" style="width: 40px; height: 40px;" onclick="toggleFavorite()">
+                            <i class="ph-fill ph-heart" id="like-icon" style="color: var(--text-muted);"></i>
+                        </div>
+                    </div>
+
+                    <!-- Info Block -->
+                    <div class="info-block">
+                        <div class="info-row"><i class="ph-fill ph-map-pin info-icon"></i><span id="detail-address">Address...</span></div>
+                        <div class="info-row"><i class="ph-fill ph-phone info-icon"></i><span id="detail-hotline">Hotline...</span></div>
+                        <div class="info-row"><i class="ph-fill ph-ruler info-icon"></i><span id="detail-distance">Distance...</span></div>
+                    </div>
+
+                    <!-- Metrics Grid -->
+                    <div class="metrics-grid">
+                        <div class="metric-box"><i class="ph-fill ph-users" style="font-size: 28px; color: var(--accent-warm);"></i><span id="detail-crowd" class="metric-val">45%</span><span class="metric-label">Crowd</span></div>
+                        <div class="metric-box"><i class="ph-fill ph-wifi-high" style="font-size: 28px; color: var(--accent-cyan);"></i><span id="detail-wifi" class="metric-val">50</span><span class="metric-label">WiFi</span></div>
+                        <div class="metric-box"><i class="ph-fill ph-coffee" style="font-size: 28px; color: var(--text-main);"></i><span id="detail-drinks" class="metric-val">Good</span><span class="metric-label">Drinks</span></div>
+                        <div class="metric-box"><i class="ph-fill ph-hand-heart" style="font-size: 28px; color: var(--success);"></i><span id="detail-service" class="metric-val">Good</span><span class="metric-label">Service</span></div>
+                        <div class="metric-box"><i class="ph-fill ph-currency-dollar" style="font-size: 28px; color: var(--accent-warm);"></i><span id="detail-price" class="metric-val">$$</span><span class="metric-label">Price</span></div>
+                    </div>
+
+                    <!-- POPULAR TIMES CHART -->
+                    <div class="popular-times-section">
+                        <div class="chart-header">
+                            <h3>Estimated Crowd</h3>
+                            <p>Based on recent community check-ins</p>
+                        </div>
+                        <div class="chart-wrapper" id="popular-times-chart">
+                            <!-- Bars injected by JS -->
+                        </div>
+                    </div>
+
+                    <h2 style="font-size: 18px; font-weight: 600; margin: 24px 0 16px 0;">Community Pulse</h2>
+                    <div class="checkin-list">
+                        <div class="checkin-item"><div class="avatar-small">👱‍♂️</div><div><p class="comment-text"><b style="color: var(--accent-cyan);">Alex:</b> WiFi is super fast today!</p><span class="timestamp">5m ago</span></div></div>
+                        <div class="checkin-item"><div class="avatar-small">👩‍🎓</div><div><p class="comment-text"><b>Sarah:</b> Great spot for studying.</p><span class="timestamp">15m ago</span></div></div>
+                    </div>
+                    <div style="height: 100px;"></div>
+                </div>
+            </div>
+
+            <div class="detail-actions-bar">
+                <button class="btn btn-bar" style="flex: 1;" onclick="toggleModal('modal-compare', true)">Compare</button>
+                <button class="btn btn-bar" style="flex: 1;" onclick="startCheckIn()">Check-in</button>
+                <button class="btn btn-bar btn-bar-primary" style="flex: 1.2;" onclick="alert('Opening Maps...')"><i class="ph-bold ph-navigation-arrow" style="margin-right: 6px;"></i>Go</button>
+            </div>
+        </div>
+
+        <!-- MAIN BOTTOM NAVIGATION BAR -->
+        <div class="bottom-nav" id="main-nav">
+            <div class="nav-item active" onclick="navTo('screen-home')"><i class="ph-fill ph-house"></i><span>Home</span></div>
+            <div class="nav-item" onclick="navTo('screen-saved')"><i class="ph-fill ph-heart"></i><span>Saved</span></div>
+            <div class="nav-item" onclick="navTo('screen-activity')"><i class="ph-fill ph-bell"></i><span>Activity</span></div>
+            <div class="nav-item" onclick="navTo('screen-profile')"><i class="ph-fill ph-user"></i><span>Profile</span></div>
+        </div>
+
+        <!-- MODAL: CHECK-IN -->
+        <div id="modal-checkin" class="modal-overlay">
+            <div class="modal-card">
+                <div class="col center" style="gap: 8px;">
+                    <h2 style="font-size: 20px;">Update Status</h2>
+                    <p style="font-size: 13px; color: var(--text-muted);">Help the community & earn points!</p>
+                </div>
+                <div class="col" style="gap: 8px;">
+                    <span style="font-size: 14px; font-weight: 600; color: var(--text-main);">Crowd Level</span>
+                    <div class="slider-track">
+                        <div class="crowd-bar-fill" style="position: absolute; width: 50%; background: var(--accent-cyan); height: 8px; box-shadow: none;"></div>
+                        <input type="range" min="0" max="100" value="50" class="slider-input" id="checkin-crowd" oninput="updateSliderFill(this)">
+                    </div>
+                    <div class="row" style="justify-content: space-between; font-size: 12px; color: var(--text-muted);"><span>Empty</span><span>Full</span></div>
+                </div>
+                <div class="col" style="gap: 12px;">
+                    <div class="col" style="gap: 4px;">
+                         <span style="font-size: 14px; font-weight: 600; color: var(--text-muted);">WiFi Speed</span>
+                         <div class="neu-select-wrapper">
+                             <select class="neu-select"><option>Fast (100+)</option><option selected>Good (50+)</option><option>Slow</option><option>Down</option></select>
+                             <i class="ph-bold ph-caret-down select-arrow"></i>
+                         </div>
+                    </div>
+                    <div class="col" style="gap: 4px;">
+                         <span style="font-size: 14px; font-weight: 600; color: var(--text-muted);">Drinks</span>
+                         <div class="neu-select-wrapper">
+                             <select class="neu-select"><option>Good</option><option>Average</option><option>Bad</option></select>
+                             <i class="ph-bold ph-caret-down select-arrow"></i>
+                         </div>
+                    </div>
+                    <div class="col" style="gap: 4px;">
+                         <span style="font-size: 14px; font-weight: 600; color: var(--text-muted);">Service</span>
+                         <div class="neu-select-wrapper">
+                             <select class="neu-select"><option>Good</option><option>Average</option><option>Bad</option></select>
+                             <i class="ph-bold ph-caret-down select-arrow"></i>
+                         </div>
+                    </div>
+                </div>
+                <div class="col" style="gap: 12px; margin-top: 10px;">
+                     <button class="btn btn-primary" style="width: 100%;" onclick="confirmCheckIn()">Submit Update</button>
+                     <button class="btn" style="width: 100%;" onclick="toggleModal('modal-checkin', false)">Cancel</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- MODAL: COMPARE -->
+        <div id="modal-compare" class="modal-overlay">
+            <div class="modal-card">
+                <h2 style="text-align: center; font-size: 20px;">Comparison</h2>
+                <div class="row" style="gap: 20px; align-items: flex-start;">
+                    <div class="col center" style="flex: 1; gap: 12px;">
+                        <b id="comp-name-1" style="font-size: 16px; color: var(--accent-cyan);">Current</b>
+                        <span id="comp-wifi-1" style="font-size: 14px; font-weight: 600;">50 Mbps</span>
+                        <span id="comp-crowd-1" style="font-size: 14px; color: var(--danger);">Crowded</span>
+                        <span id="comp-price-1" style="font-size: 14px;">$$</span>
+                    </div>
+                    <div style="width: 1px; height: 120px; background: var(--text-muted); opacity: 0.2;"></div>
+                    <div class="col center" style="flex: 1; gap: 12px;">
+                        <b style="font-size: 16px;">The Library</b>
+                        <span style="font-size: 14px; font-weight: 600; color: var(--accent-cyan);">120 Mbps</span>
+                        <span style="font-size: 14px; color: var(--accent-cyan);">Empty</span>
+                        <span style="font-size: 14px;">$$</span>
+                    </div>
+                </div>
+                <button class="btn btn-primary" onclick="toggleModal('modal-compare', false)">Choose The Library</button>
+                <button class="btn" onclick="toggleModal('modal-compare', false)">Close</button>
+            </div>
+        </div>
+
+        <!-- SCREEN 05: RECOMMENDATION -->
+        <div id="screen-rec" class="screen">
+            <div class="col center rec-bg">
+                <div class="logo-container" style="margin-bottom: 32px;">
+                    <i class="ph-fill ph-star" style="font-size: 48px; color: var(--accent-warm); filter: drop-shadow(0 0 10px var(--accent-warm));"></i>
+                </div>
+                <h2 style="text-align: center; margin-bottom: 32px; font-size: 24px;">Top Pick for You</h2>
+                <div class="cafe-card" style="transform: scale(1.1); flex-direction: column; cursor: default; width: 100%; margin-bottom: 32px;">
+                    <img src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?auto=format&fit=crop&w=400&q=80" class="hero-img" style="height: 140px; border-radius: 16px;">
+                    <div class="col">
+                        <b style="font-size: 18px; color: var(--text-main);">The Library</b>
+                        <span style="color: var(--accent-cyan); font-size: 13px;">0.8 km • Open</span>
+                    </div>
+                </div>
+                <div class="col" style="gap: 16px; width: 100%; margin-bottom: 40px;">
+                    <div class="row center" style="gap: 10px; justify-content: flex-start;"><i class="ph-fill ph-check-circle" style="color: var(--accent-cyan);"></i><span style="color: var(--text-muted);">Lowest noise level currently</span></div>
+                    <div class="row center" style="gap: 10px; justify-content: flex-start;"><i class="ph-fill ph-check-circle" style="color: var(--accent-cyan);"></i><span style="color: var(--text-muted);">120 Mbps WiFi verified</span></div>
+                    <div class="row center" style="gap: 10px; justify-content: flex-start;"><i class="ph-fill ph-check-circle" style="color: var(--accent-cyan);"></i><span style="color: var(--text-muted);">Power outlets available</span></div>
+                </div>
+                <div class="row" style="gap: 16px; width: 100%;">
+                    <button class="btn" style="flex:1;" onclick="navTo('screen-home')">Alternatives</button>
+                    <button class="btn btn-primary" style="flex:1;" onclick="alert('Route started!')">Go Now</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // DATA MODEL
+        const cafes = [
+            { 
+                id: 1, 
+                title: "Bean & Leaf", 
+                img: "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=400&q=80", 
+                crowd: 45, 
+                wifi: "50 Mbps", 
+                drinks: "Good", 
+                service: "Good", 
+                price: "$$", 
+                address: "123 Nguyen Van Troi, HCMC", 
+                hotline: "0903 000 111", 
+                distance: "1.2 km", 
+                isFavorite: false,
+                popularTimes: [20, 30, 45, 55, 70, 60, 50, 40, 30, 25, 15, 10]
+            },
+            { 
+                id: 2, 
+                title: "The Library", 
+                img: "https://images.unsplash.com/photo-1521017432531-fbd92d768814?auto=format&fit=crop&w=400&q=80", 
+                crowd: 10, 
+                wifi: "120 Mbps", 
+                drinks: "Average", 
+                service: "Good", 
+                price: "$$", 
+                address: "45 Le Duan, D1, HCMC", 
+                hotline: "0283 999 888", 
+                distance: "0.8 km", 
+                isFavorite: false,
+                popularTimes: [10, 20, 30, 40, 50, 40, 30, 20, 15, 10, 5, 5]
+            },
+            { 
+                id: 3, 
+                title: "Corner Brew", 
+                img: "https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=400&q=80", 
+                crowd: 85, 
+                wifi: "80 Mbps", 
+                drinks: "Good", 
+                service: "Average", 
+                price: "$", 
+                address: "10 Pasteur, D1, HCMC", 
+                hotline: "0909 123 456", 
+                distance: "2.1 km", 
+                isFavorite: true,
+                popularTimes: [50, 60, 70, 85, 90, 80, 70, 60, 50, 40, 30, 20]
+            },
+            { 
+                id: 4, 
+                title: "Night Owl", 
+                img: "https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=400&q=80", 
+                crowd: 60, 
+                wifi: "100 Mbps", 
+                drinks: "Bad", 
+                service: "Good", 
+                price: "$$$", 
+                address: "88 Nguyen Hue, D1, HCMC", 
+                hotline: "0912 333 444", 
+                distance: "0.5 km", 
+                isFavorite: false,
+                popularTimes: [10, 15, 20, 30, 40, 50, 60, 80, 90, 85, 70, 60]
+            }
+        ];
+        let selectedCafe = cafes[0];
+
+        function navTo(screenId) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(screenId).classList.add('active');
+            
+            const bottomNav = document.getElementById('main-nav');
+            const mainTabs = ['screen-home', 'screen-saved', 'screen-activity', 'screen-profile'];
+            
+            if (mainTabs.includes(screenId)) {
+                bottomNav.style.display = 'flex';
+                updateActiveTab(screenId);
+            } else {
+                bottomNav.style.display = 'none';
+            }
+
+            if(screenId === 'screen-home') renderList(cafes);
+            if(screenId === 'screen-saved') renderSaved();
+        }
+
+        function updateActiveTab(screenId) {
+            const tabs = document.querySelectorAll('.nav-item');
+            tabs.forEach(t => t.classList.remove('active'));
+            if(screenId === 'screen-home') tabs[0].classList.add('active');
+            if(screenId === 'screen-saved') tabs[1].classList.add('active');
+            if(screenId === 'screen-activity') tabs[2].classList.add('active');
+            if(screenId === 'screen-profile') tabs[3].classList.add('active');
+        }
+
+        function toggleChip(el) { el.classList.toggle('active'); }
+        
+        function toggleModal(modalId, show) {
+            const modal = document.getElementById(modalId);
+            modal.style.display = show ? 'flex' : 'none';
+            if(show && modalId === 'modal-compare') {
+                document.getElementById('comp-name-1').innerText = selectedCafe.title;
+                document.getElementById('comp-wifi-1').innerText = selectedCafe.wifi;
+                document.getElementById('comp-crowd-1').innerText = selectedCafe.crowd > 60 ? "Crowded" : "Empty";
+                document.getElementById('comp-crowd-1').style.color = selectedCafe.crowd > 60 ? "var(--danger)" : "var(--accent-cyan)";
+                document.getElementById('comp-price-1').innerText = selectedCafe.price;
+            }
+        }
+
+        function toggleFavorite() {
+            selectedCafe.isFavorite = !selectedCafe.isFavorite;
+            updateHeartUI();
+        }
+
+        function updateHeartUI() {
+            const btn = document.getElementById('like-btn');
+            const icon = document.getElementById('like-icon');
+            if (selectedCafe.isFavorite) {
+                btn.classList.add('liked');
+                icon.style.color = 'var(--danger)';
+            } else {
+                btn.classList.remove('liked');
+                icon.style.color = 'var(--text-muted)';
+            }
+        }
+
+        function updateSliderFill(el) {
+            const fill = el.parentElement.querySelector('.crowd-bar-fill');
+            fill.style.width = el.value + '%';
+        }
+
+        function createCardHTML(cafe, container) {
+            let crowdColor = 'var(--accent-cyan)';
+            if(cafe.crowd > 60) crowdColor = 'var(--danger)';
+            else if(cafe.crowd > 30) crowdColor = 'var(--accent-warm)';
+            
+            const cardHTML = `
+            <div class="cafe-card" onclick="openDetail(${cafe.id})">
+                <img src="${cafe.img}" class="card-thumb">
+                <div class="card-right">
+                    <div class="row" style="justify-content: space-between;">
+                            <span class="card-title">${cafe.title}</span>
+                            ${cafe.isFavorite ? '<i class="ph-fill ph-heart" style="color: var(--danger); font-size: 14px;"></i>' : ''}
+                    </div>
+                    <div class="stats-row">
+                        <div class="crowd-bar-container" style="width: 50px;"><div class="crowd-bar-fill" style="width: ${cafe.crowd}%; background-color: ${crowdColor}; box-shadow: 0 0 8px ${crowdColor}"></div></div>
+                        <div class="row center" style="gap: 4px;">
+                            <i class="ph ph-wifi-high" style="font-size: 14px; color: var(--text-muted);"></i>
+                            <span style="font-size: 11px; color: var(--text-muted);">${cafe.wifi}</span>
+                        </div>
+                    </div>
+                    <div class="row" style="gap: 6px; margin-top: 4px;">
+                        <span class="info-pill">${cafe.price}</span>
+                        <span class="info-pill"><i class="ph-fill ph-coffee"></i> ${cafe.drinks}</span>
+                        <span class="info-pill"><i class="ph-fill ph-hand-heart"></i> ${cafe.service}</span>
+                    </div>
+                </div>
+            </div>`;
+            container.innerHTML += cardHTML;
+        }
+
+        function renderList(data) {
+            const container = document.getElementById('cafe-list-container');
+            container.innerHTML = '';
+            document.getElementById('spots-count').innerText = `${data.length} spots nearby`;
+            data.forEach(cafe => createCardHTML(cafe, container));
+        }
+
+        function renderSaved() {
+            const container = document.getElementById('saved-list-container');
+            container.innerHTML = '';
+            const savedCafes = cafes.filter(c => c.isFavorite);
+            if(savedCafes.length === 0) {
+                container.innerHTML = '<div class="col center" style="padding-top: 100px; color: var(--text-muted);"><i class="ph ph-heart-break" style="font-size: 48px; margin-bottom: 16px;"></i><p>No saved spots yet.</p></div>';
+                return;
+            }
+            savedCafes.forEach(cafe => createCardHTML(cafe, container));
+        }
+
+        function renderPopularTimes(data, liveVal) {
+            const container = document.getElementById('popular-times-chart');
+            container.innerHTML = '';
+            const currentHourIndex = 7; 
+            data.forEach((val, index) => {
+                const isLive = index === currentHourIndex;
+                const barGroup = document.createElement('div');
+                barGroup.className = `bar-group`;
+                const bar = document.createElement('div');
+                bar.className = `bar ${isLive ? 'live' : 'average'}`;
+                const height = isLive ? liveVal : val; 
+                setTimeout(() => { bar.style.height = `${height}%`; }, 100 + (index * 30));
+                const time = document.createElement('div');
+                time.className = 'bar-time';
+                const hour = 6 + index; 
+                if (index % 3 === 0) {
+                    time.innerText = hour > 12 ? (hour - 12) + 'p' : hour + 'a';
+                }
+                barGroup.appendChild(bar);
+                barGroup.appendChild(time);
+                container.appendChild(barGroup);
+            });
+        }
+
+        function openDetail(id) {
+            selectedCafe = cafes.find(c => c.id === id);
+            document.getElementById('detail-title').innerText = selectedCafe.title;
+            document.getElementById('detail-img').src = selectedCafe.img;
+            document.getElementById('detail-address').innerText = selectedCafe.address;
+            document.getElementById('detail-hotline').innerText = selectedCafe.hotline;
+            document.getElementById('detail-distance').innerText = selectedCafe.distance;
+            document.getElementById('detail-crowd').innerText = selectedCafe.crowd + "%";
+            document.getElementById('detail-wifi').innerText = selectedCafe.wifi.replace(" Mbps","");
+            document.getElementById('detail-drinks').innerText = selectedCafe.drinks;
+            document.getElementById('detail-service').innerText = selectedCafe.service;
+            document.getElementById('detail-price').innerText = selectedCafe.price;
+            updateHeartUI();
+            renderPopularTimes(selectedCafe.popularTimes, selectedCafe.crowd);
+            navTo('screen-detail');
+        }
+
+        function startCheckIn() { toggleModal('modal-checkin', true); }
+        function confirmCheckIn() {
+            toggleModal('modal-checkin', false);
+            setTimeout(() => { alert("🎉 +50 XP! Thanks for updating."); }, 300);
+        }
+        function handleSearch(query) {
+            const filtered = cafes.filter(c => c.title.toLowerCase().includes(query.toLowerCase()));
+            renderList(filtered);
+        }
+        
+        function filterList(type, el) {
+            document.querySelectorAll('.filter-track .chip').forEach(c => c.classList.remove('active'));
+            el.classList.add('active');
+            let filtered = cafes;
+            if (type === 'Fast WiFi') filtered = cafes.filter(c => parseInt(c.wifi) > 60);
+            if (type === 'Good Drinks') filtered = cafes.filter(c => c.drinks === "Good");
+            if (type === 'Good Service') filtered = cafes.filter(c => c.service === "Good");
+            if (type === 'Cheap') filtered = cafes.filter(c => c.price === "$");
+            renderList(filtered);
+        }
+        
+        function updateSliderFill(el) {
+            const fill = el.parentElement.querySelector('.crowd-bar-fill');
+            fill.style.width = el.value + '%';
+        }
+
+        renderList(cafes);
+    </script>
+</body>
+</html>
